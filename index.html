@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cotizaciones de Monedas - Peso Argentino</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        .chart-line {
+            stroke-width: 2;
+            fill: none;
+        }
+        .chart-area {
+            fill-opacity: 0.1;
+        }
+        .trend-up {
+            color: #10b981;
+        }
+        .trend-down {
+            color: #ef4444;
+        }
+        .currency-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .currency-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-gray-800 mb-2">💱 Cotizaciones de Monedas</h1>
+            <p class="text-gray-600 text-lg">Tipos de cambio al Peso Argentino (ARS)</p>
+            <div class="text-sm text-gray-500 mt-2">
+                Última actualización: <span id="lastUpdate"></span>
+            </div>
+        </div>
+
+        <!-- Currency Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+            <!-- USD Card -->
+            <div class="currency-card bg-white rounded-xl shadow-lg p-6 border border-gray-200">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mr-3">
+                            <span class="text-2xl">🇺🇸</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-gray-800">Dólar USD</h3>
+                            <p class="text-sm text-gray-500">Estados Unidos</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-2xl font-bold text-gray-800">$850.50</div>
+                        <div class="trend-up text-sm font-medium">+2.5% ↗</div>
+                    </div>
+                </div>
+                <div class="h-20">
+                    <svg width="100%" height="100%" viewBox="0 0 200 80">
+                        <defs>
+                            <linearGradient id="usdGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" style="stop-color:#10b981;stop-opacity:0.3" />
+                                <stop offset="100%" style="stop-color:#10b981;stop-opacity:0" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M0,60 L25,55 L50,50 L75,45 L100,40 L125,35 L150,30 L175,25 L200,20" 
+                              class="chart-line" stroke="#10b981"/>
+                        <path d="M0,60 L25,55 L50,50 L75,45 L100,40 L125,35 L150,30 L175,25 L200,20 L200,80 L0,80 Z" 
+                              fill="url(#usdGradient)"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- EUR Card -->
+            <div class="currency-card bg-white rounded-xl shadow-lg p-6 border border-gray-200">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mr-3">
+                            <span class="text-2xl">🇪🇺</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-gray-800">Euro EUR</h3>
+                            <p class="text-sm text-gray-500">Unión Europea</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-2xl font-bold text-gray-800">$920.75</div>
+                        <div class="trend-up text-sm font-medium">+1.8% ↗</div>
+                    </div>
+                </div>
+                <div class="h-20">
+                    <svg width="100%" height="100%" viewBox="0 0 200 80">
+                        <defs>
+                            <linearGradient id="eurGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:0.3" />
+                                <stop offset="100%" style="stop-color:#3b82f6;stop-opacity:0" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M0,50 L25,48 L50,45 L75,42 L100,38 L125,35 L150,32 L175,28 L200,25" 
+                              class="chart-line" stroke="#3b82f6"/>
+                        <path d="M0,50 L25,48 L50,45 L75,42 L100,38 L125,35 L150,32 L175,28 L200,25 L200,80 L0,80 Z" 
+                              fill="url(#eurGradient)"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- BRL Card -->
+            <div class="currency-card bg-white rounded-xl shadow-lg p-6 border border-gray-200">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center mr-3">
+                            <span class="text-2xl">🇧🇷</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-gray-800">Real BRL</h3>
+                            <p class="text-sm text-gray-500">Brasil</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-2xl font-bold text-gray-800">$165.20</div>
+                        <div class="trend-down text-sm font-medium">-0.8% ↘</div>
+                    </div>
+                </div>
+                <div class="h-20">
+                    <svg width="100%" height="100%" viewBox="0 0 200 80">
+                        <defs>
+                            <linearGradient id="brlGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" style="stop-color:#ef4444;stop-opacity:0.3" />
+                                <stop offset="100%" style="stop-color:#ef4444;stop-opacity:0" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M0,30 L25,35 L50,40 L75,42 L100,45 L125,48 L150,50 L175,52 L200,55" 
+                              class="chart-line" stroke="#ef4444"/>
+                        <path d="M0,30 L25,35 L50,40 L75,42 L100,45 L125,48 L150,50 L175,52 L200,55 L200,80 L0,80 Z" 
+                              fill="url(#brlGradient)"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- GBP Card -->
+            <div class="currency-card bg-white rounded-xl shadow-lg p-6 border border-gray-200">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mr-3">
+                            <span class="text-2xl">🇬🇧</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-gray-800">Libra GBP</h3>
+                            <p class="text-sm text-gray-500">Reino Unido</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-2xl font-bold text-gray-800">$1,075.30</div>
+                        <div class="trend-up text-sm font-medium">+3.2% ↗</div>
+                    </div>
+                </div>
+                <div class="h-20">
+                    <svg width="100%" height="100%" viewBox="0 0 200 80">
+                        <defs>
+                            <linearGradient id="gbpGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" style="stop-color:#10b981;stop-opacity:0.3" />
+                                <stop offset="100%" style="stop-color:#10b981;stop-opacity:0" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M0,65 L25,60 L50,55 L75,50 L100,45 L125,40 L150,35 L175,30 L200,22" 
+                              class="chart-line" stroke="#10b981"/>
+                        <path d="M0,65 L25,60 L50,55 L75,50 L100,45 L125,40 L150,35 L175,30 L200,22 L200,80 L0,80 Z" 
+                              fill="url(#gbpGradient)"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- JPY Card -->
+            <div class="currency-card bg-white rounded-xl shadow-lg p-6 border border-gray-200">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-pink-100 rounded-full flex items-center justify-center mr-3">
+                            <span class="text-2xl">🇯🇵</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-gray-800">Yen JPY</h3>
+                            <p class="text-sm text-gray-500">Japón</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-2xl font-bold text-gray-800">$5.65</div>
+                        <div class="trend-down text-sm font-medium">-1.2% ↘</div>
+                    </div>
+                </div>
+                <div class="h-20">
+                    <svg width="100%" height="100%" viewBox="0 0 200 80">
+                        <defs>
+                            <linearGradient id="jpyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" style="stop-color:#ef4444;stop-opacity:0.3" />
+                                <stop offset="100%" style="stop-color:#ef4444;stop-opacity:0" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M0,35 L25,38 L50,42 L75,45 L100,48 L125,50 L150,52 L175,54 L200,58" 
+                              class="chart-line" stroke="#ef4444"/>
+                        <path d="M0,35 L25,38 L50,42 L75,45 L100,48 L125,50 L150,52 L175,54 L200,58 L200,80 L0,80 Z" 
+                              fill="url(#jpyGradient)"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- CHF Card -->
+            <div class="currency-card bg-white rounded-xl shadow-lg p-6 border border-gray-200">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mr-3">
+                            <span class="text-2xl">🇨🇭</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-gray-800">Franco CHF</h3>
+                            <p class="text-sm text-gray-500">Suiza</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-2xl font-bold text-gray-800">$945.80</div>
+                        <div class="trend-up text-sm font-medium">+0.9% ↗</div>
+                    </div>
+                </div>
+                <div class="h-20">
+                    <svg width="100%" height="100%" viewBox="0 0 200 80">
+                        <defs>
+                            <linearGradient id="chfGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" style="stop-color:#10b981;stop-opacity:0.3" />
+                                <stop offset="100%" style="stop-color:#10b981;stop-opacity:0" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M0,55 L25,52 L50,50 L75,48 L100,45 L125,42 L150,40 L175,38 L200,35" 
+                              class="chart-line" stroke="#10b981"/>
+                        <path d="M0,55 L25,52 L50,50 L75,48 L100,45 L125,42 L150,40 L175,38 L200,35 L200,80 L0,80 Z" 
+                              fill="url(#chfGradient)"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Summary Section -->
+        <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">📊 Resumen del Mercado</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="text-center p-4 bg-green-50 rounded-lg">
+                    <div class="text-3xl font-bold text-green-600">4</div>
+                    <div class="text-sm text-gray-600">Monedas en Alza</div>
+                </div>
+                <div class="text-center p-4 bg-red-50 rounded-lg">
+                    <div class="text-3xl font-bold text-red-600">2</div>
+                    <div class="text-sm text-gray-600">Monedas en Baja</div>
+                </div>
+                <div class="text-center p-4 bg-blue-50 rounded-lg">
+                    <div class="text-3xl font-bold text-blue-600">+1.4%</div>
+                    <div class="text-sm text-gray-600">Promedio General</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Converter Tool -->
+        <div class="bg-white rounded-xl shadow-lg p-6">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">🔄 Conversor de Monedas</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Cantidad</label>
+                    <input type="number" id="amount" value="1" 
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Moneda</label>
+                    <select id="currency" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        <option value="850.50">USD - Dólar</option>
+                        <option value="920.75">EUR - Euro</option>
+                        <option value="165.20">BRL - Real</option>
+                        <option value="1075.30">GBP - Libra</option>
+                        <option value="5.65">JPY - Yen</option>
+                        <option value="945.80">CHF - Franco</option>
+                    </select>
+                </div>
+                <div>
+                    <button onclick="convertCurrency()" 
+                            class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition-colors">
+                        Convertir
+                    </button>
+                </div>
+            </div>
+            <div id="result" class="mt-4 p-4 bg-gray-50 rounded-lg text-center text-lg font-medium text-gray-800" style="display: none;">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Update timestamp
+        function updateTimestamp() {
+            const now = new Date();
+            const options = { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric', 
+                hour: '2-digit', 
+                minute: '2-digit' 
+            };
+            document.getElementById('lastUpdate').textContent = now.toLocaleDateString('es-AR', options);
+        }
+
+        // Currency converter
+        function convertCurrency() {
+            const amount = parseFloat(document.getElementById('amount').value);
+            const rate = parseFloat(document.getElementById('currency').value);
+            const currencyText = document.getElementById('currency').selectedOptions[0].text;
+            
+            if (isNaN(amount) || amount <= 0) {
+                alert('Por favor ingresa una cantidad válida');
+                return;
+            }
+            
+            const result = amount * rate;
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = `
+                <div class="text-xl">
+                    <span class="text-gray-600">${amount} ${currencyText.split(' - ')[1]}</span>
+                    <span class="mx-2">=</span>
+                    <span class="text-blue-600 font-bold">$${result.toLocaleString('es-AR', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ARS</span>
+                </div>
+            `;
+            resultDiv.style.display = 'block';
+        }
+
+        // Simulate real-time updates
+        function simulateUpdates() {
+            const cards = document.querySelectorAll('.currency-card');
+            cards.forEach(card => {
+                const priceElement = card.querySelector('.text-2xl.font-bold');
+                const trendElement = card.querySelector('.trend-up, .trend-down');
+                
+                if (Math.random() > 0.7) { // 30% chance of update
+                    const currentPrice = parseFloat(priceElement.textContent.replace('$', '').replace(',', ''));
+                    const change = (Math.random() - 0.5) * 10; // Random change
+                    const newPrice = Math.max(0, currentPrice + change);
+                    const percentChange = ((change / currentPrice) * 100);
+                    
+                    priceElement.textContent = `$${newPrice.toFixed(2)}`;
+                    
+                    if (percentChange > 0) {
+                        trendElement.className = 'trend-up text-sm font-medium';
+                        trendElement.textContent = `+${percentChange.toFixed(1)}% ↗`;
+                    } else {
+                        trendElement.className = 'trend-down text-sm font-medium';
+                        trendElement.textContent = `${percentChange.toFixed(1)}% ↘`;
+                    }
+                    
+                    // Add flash effect
+                    card.style.backgroundColor = percentChange > 0 ? '#f0fdf4' : '#fef2f2';
+                    setTimeout(() => {
+                        card.style.backgroundColor = 'white';
+                    }, 1000);
+                }
+            });
+        }
+
+        // Initialize
+        updateTimestamp();
+        
+        // Update every 30 seconds
+        setInterval(() => {
+            updateTimestamp();
+            simulateUpdates();
+        }, 30000);
+
+        // Allow Enter key in converter
+        document.getElementById('amount').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                convertCurrency();
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98840c11969cba67',t:'MTc1OTQwNjUwOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
